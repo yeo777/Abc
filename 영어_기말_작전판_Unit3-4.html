@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기말 영어 작전판 · Unit 3–4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --bg:#EAECF4; --surface:#FFFFFF; --ink:#1A1C2E; --muted:#6A6F86;
+    --line:#E2E5F0; --u3:#6C5CE7; --u3soft:#EEEBFC; --u4:#FF6A3D; --u4soft:#FFEDE6;
+    --ok:#0FA64A; --oksoft:#E4F6EA; --no:#E5484D; --nosoft:#FCEAEA;
+    --shadow:0 1px 2px rgba(26,28,46,.06),0 8px 24px rgba(26,28,46,.06);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+  .eng{font-family:"Space Grotesk","Pretendard",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* HERO */
+  header{padding:34px 0 18px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:700;line-height:1.1;margin:8px 0 4px;letter-spacing:-.01em}
+  h1 .pop{background:linear-gradient(100deg,var(--u3),var(--u4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--muted);font-size:15px}
+  .scope{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);display:flex;gap:6px;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%}
+
+  /* PROGRESS */
+  .prog{margin:20px 0 6px;background:var(--surface);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+  .ring{--p:0;width:46px;height:46px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--u4) calc(var(--p)*1%), var(--line) 0);
+    display:grid;place-items:center;transition:--p .4s}
+  .ring i{width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:12px;font-weight:700;font-style:normal}
+  .prog .t{font-weight:600;font-size:14px}
+  .prog .t span{color:var(--muted);font-weight:500;display:block;font-size:12.5px}
+
+  /* UNIT TABS */
+  .utabs{display:flex;gap:10px;margin:22px 0 4px}
+  .utab{flex:1;border:none;cursor:pointer;background:var(--surface);box-shadow:var(--shadow);
+    border-radius:14px;padding:14px;text-align:left;transition:.2s;border:2px solid transparent}
+  .utab .n{font-family:"Space Grotesk";font-weight:700;font-size:13px;letter-spacing:.04em}
+  .utab .ttl{font-weight:700;font-size:16px;margin-top:2px}
+  .utab .desc{font-size:12.5px;color:var(--muted)}
+  .utab[data-u="u3"].on{border-color:var(--u3);background:var(--u3soft)}
+  .utab[data-u="u4"].on{border-color:var(--u4);background:var(--u4soft)}
+
+  /* SUB NAV */
+  .sub-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 8px;margin-top:8px;
+    display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+  .sub-nav::-webkit-scrollbar{display:none}
+  .snav{white-space:nowrap;border:none;cursor:pointer;background:var(--surface);box-shadow:var(--shadow);
+    border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.15s}
+  .snav.on{color:#fff}
+  body[data-u="u3"] .snav.on{background:var(--u3)}
+  body[data-u="u4"] .snav.on{background:var(--u4)}
+
+  /* PANELS */
+  .panel{display:none;animation:fade .3s}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-h{display:flex;align-items:baseline;gap:10px;margin:18px 2px 12px}
+  .sec-h h2{font-size:19px;font-weight:700}
+  .sec-h .k{font-size:13px;color:var(--muted)}
+  .accent{color:var(--accent)}
+  body[data-u="u3"]{--accent:var(--u3);--accsoft:var(--u3soft)}
+  body[data-u="u4"]{--accent:var(--u4);--accsoft:var(--u4soft)}
+
+  .card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+
+  /* STORY SUMMARY */
+  .story p{margin-bottom:10px;font-size:15px}
+  .story .hl{background:var(--accsoft);color:var(--accent);font-weight:600;padding:1px 5px;border-radius:6px}
+  .beats{list-style:none;margin-top:8px}
+  .beats li{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .beats li:first-child{border-top:none}
+  .beats .num{font-family:"Space Grotesk";font-weight:700;color:var(--accent);flex:none;width:22px}
+
+  /* FLIP SENTENCES */
+  .grid{display:grid;gap:10px}
+  .flip{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:15px 16px;cursor:pointer;position:relative;transition:.15s}
+  .flip:active{transform:scale(.99)}
+  .flip .en{font-family:"Space Grotesk";font-size:15px;font-weight:500;line-height:1.45}
+  .flip .back{display:none;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+  .flip.open .back{display:block;animation:fade .25s}
+  .flip .ko{font-size:14px;color:var(--ink);margin-bottom:7px}
+  .flip .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accsoft);padding:3px 9px;border-radius:7px;margin:0 5px 5px 0}
+  .flip .warn{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .flip .warn b{color:var(--no)}
+  .flip .hint{position:absolute;top:14px;right:14px;font-size:11px;color:var(--muted);opacity:.7}
+
+  /* EXPRESSIONS */
+  .expr{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:10px}
+  .expr .pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-family:"Space Grotesk";font-weight:600;font-size:14.5px}
+  .expr .pair .eq{color:var(--accent);font-weight:700}
+  .expr .pill{background:var(--accsoft);color:var(--accent);padding:3px 10px;border-radius:8px}
+  .expr .m{font-size:13.5px;color:var(--muted);margin-top:7px}
+  .expr .m b{color:var(--ink)}
+
+  /* GRAMMAR */
+  .gram{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);margin-bottom:11px;overflow:hidden}
+  .gram .top{padding:15px 16px;cursor:pointer;display:flex;align-items:center;gap:10px}
+  .gram .badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;flex:none}
+  .gram .badge.core{background:var(--accent);color:#fff}
+  .gram .badge.mini{background:var(--accsoft);color:var(--accent)}
+  .gram .gname{font-weight:700;font-size:15.5px;flex:1}
+  .gram .gname small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:1px}
+  .gram .chev{color:var(--muted);transition:.2s}
+  .gram.open .chev{transform:rotate(180deg)}
+  .gram .body{display:none;padding:0 16px 16px}
+  .gram.open .body{display:block;animation:fade .25s}
+  .gram .pat{font-family:"Space Grotesk";font-weight:700;font-size:14px;background:var(--accsoft);color:var(--accent);
+    padding:9px 12px;border-radius:10px;margin-bottom:10px}
+  .gram .desc{font-size:13.8px;color:var(--ink);margin-bottom:10px}
+  .gram .ex{font-size:13.5px;padding:7px 0;border-top:1px solid var(--line)}
+  .gram .ex .e{font-family:"Space Grotesk";font-weight:500}
+  .gram .ex .e u{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+  .gram .ex .t{color:var(--muted);font-size:12.5px}
+
+  /* QUIZ */
+  .quiz-intro{text-align:center;padding:6px 0 4px}
+  .q{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:17px;margin-bottom:13px}
+  .q .qn{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+  .q .qt{font-weight:600;font-size:15px;margin:5px 0 13px}
+  .q .qt .blank{display:inline-block;min-width:54px;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent);font-family:"Space Grotesk"}
+  .q .qt code{font-family:"Space Grotesk";background:var(--accsoft);padding:1px 6px;border-radius:6px;font-size:14px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;
+    padding:11px 14px;margin-bottom:8px;cursor:pointer;font-size:14px;font-family:"Space Grotesk";font-weight:500;transition:.12s}
+  .opt:hover{border-color:var(--accent)}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--ok);background:var(--oksoft);color:var(--ok);font-weight:700}
+  .opt.wrong{border-color:var(--no);background:var(--nosoft);color:var(--no)}
+  .ex-box{display:none;margin-top:6px;font-size:13.3px;background:var(--accsoft);border-radius:11px;padding:11px 13px}
+  .ex-box.show{display:block;animation:fade .25s}
+  .ex-box b{color:var(--accent)}
+  .scorebar{position:sticky;bottom:0;background:var(--surface);box-shadow:0 -6px 20px rgba(26,28,46,.08);
+    border-radius:16px 16px 0 0;padding:14px 18px;text-align:center;font-weight:700;margin-top:6px;display:none}
+  .scorebar.show{display:block}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0 10px}
+  .tipbar{background:linear-gradient(100deg,var(--u3soft),var(--u4soft));border-radius:14px;padding:13px 16px;font-size:13px;margin:14px 0 4px;color:var(--ink)}
+  .tipbar b{color:var(--u4)}
+</style>
+</head>
+<body data-u="u3">
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">미래엔 영어 2 · 기말 대비</div>
+    <h1>기말 영어 <span class="pop">작전판</span></h1>
+    <p class="sub">Unit 3–4 핵심만 골라 직접 떠올려보는 복습 도구</p>
+    <div class="scope">
+      <span class="chip"><span class="dot" style="background:var(--u3)"></span>Unit 3 · 마네 vs 모네</span>
+      <span class="chip"><span class="dot" style="background:var(--u4)"></span>Unit 4 · 팝콘 브레인</span>
+    </div>
+    <div class="tipbar">💡 <b>시험 전략:</b> 선생님이 본문을 바꾸고 단어를 갈아끼워도, 밑에 깔린 <b>문법 패턴</b>과 <b>표현=대체표현</b>만 잡고 있으면 다 보여요. 외우지 말고 <b>가려놓고 직접 떠올려</b> 보세요.</div>
+  </header>
+
+  <div class="prog">
+    <div class="ring" id="ring"><i id="ringtxt">0%</i></div>
+    <div class="t">복습 진행<span id="progtxt">셀프 테스트를 풀면 채워져요</span></div>
+  </div>
+
+  <div class="utabs">
+    <button class="utab on" data-u="u3" onclick="setUnit('u3')">
+      <div class="n eng">UNIT 3</div><div class="ttl">마네 vs 모네</div>
+      <div class="desc">수동태 · if · 미술 본문</div>
+    </button>
+    <button class="utab" data-u="u4" onclick="setUnit('u4')">
+      <div class="n eng">UNIT 4</div><div class="ttl">팝콘 브레인</div>
+      <div class="desc">to부정사 · 가주어 It</div>
+    </button>
+  </div>
+
+  <nav class="sub-nav" id="subnav"></nav>
+
+  <main id="main"></main>
+
+  <div class="scorebar" id="scorebar"></div>
+
+  <footer>과외용 복습 도구 · Unit 3–4 시험범위 기반</footer>
+</div>
+
+<script>
+/* ============ CONTENT DATA ============ */
+const DATA = {
+  u3:{
+    summary:{
+      story:`19세기 후반, 이름이 비슷한 두 프랑스 화가가 있었어요 — <span class="hl">Manet</span>와 <span class="hl">Monet</span>. 어느 날 마네는 전시회에서 사람들이 한 화가를 칭찬하는 걸 듣고 <span class="hl">자기 얘기인 줄 알고 기뻐했죠(felt happy)</span>. 그런데 사실은 모네 얘기였어요! 이를 알아챈 마네는 <span class="hl">화가 나서(got upset)</span> "내 이름이랑 똑같은 이 모네가 누구야?"라고 소리쳤대요. 지금도 사람들은 둘을 헷갈려 해요. 그럼 둘의 차이는?`,
+      beats:[
+        ["①","<b>소재</b>: 마네는 <b>사람</b>(일상 속 인물)을 그림 → <i>Boating</i>(배 위 남녀). 모네는 <b>풍경·정원</b>을 그림, 같은 소재를 여러 번 → <i>Water Lilies</i> 약 250점."],
+        ["②","<b>색</b>: 마네는 <b>검정의 대가</b>(master of black) → <i>Masked Ball at the Opera</i>. 모네는 검정을 안 쓰고 <b>대신 dark brown</b>을 씀 + 밝은 색 多 → <i>Waterloo Bridge</i>, <i>Waves Breaking</i>."],
+        ["✓","<b>구별 꿀팁</b>: 어두운 색 + 사람 → 마네 / 밝은 색 + 정원 → 모네. (tell them apart = 구별하다)"]
+      ]
+    },
+    sentences:[
+      {en:`In the late 19th century, there were two French painters who had similar names.`,
+       ko:`19세기 후반에, 비슷한 이름을 가진 두 프랑스 화가가 있었다.`,
+       tags:["there were ~","관계대명사 who"]},
+      {en:`He thought they were talking about him.`,
+       ko:`그는 사람들이 자기 얘기를 하고 있다고 생각했다.`,
+       tags:["과거진행 were talking","시제 일치"]},
+      {en:`He felt happy, but they were actually talking about Monet!`,
+       ko:`그는 기뻤지만, 사람들은 사실 모네 얘기를 하고 있었다!`,
+       tags:["feel + 형용사"], warn:`<b>feel + 형용사</b> 자리에 happy/sad/upset 등을 바꿔 출제. felt happily(X)`},
+      {en:`When Manet realized this, he got upset and shouted.`,
+       ko:`마네가 이를 알아챘을 때, 그는 화가 나서 소리쳤다.`,
+       tags:["get + 형용사","realize=깨닫다"]},
+      {en:`Unlike Manet, Monet liked to paint landscapes and gardens.`,
+       ko:`마네와 달리, 모네는 풍경과 정원 그리기를 좋아했다.`,
+       tags:["Unlike + 명사","like to + 동사"]},
+      {en:`However, black was not used. Dark brown was used instead.`,
+       ko:`하지만 검정은 사용되지 않았다. 대신 짙은 갈색이 사용되었다.`,
+       tags:["수동태 was used"], warn:`능동/수동을 바꿔서 출제. <b>was/were + p.p.</b> 형태 확인!`},
+      {en:`If you remember these questions, you can easily tell them apart.`,
+       ko:`이 질문들을 기억하면, 너는 그들을 쉽게 구별할 수 있다.`,
+       tags:["if절 현재시제","tell ~ apart"], warn:`if절은 미래라도 <b>현재시제</b>. If you will remember(X)`}
+    ],
+    expr:[
+      {a:"mix up",b:"confuse",ko:"헷갈리다 — 'mix up people' ≈ 'confuse A with B'"},
+      {a:"tell ~ apart",b:"distinguish",ko:"구별하다 — 시험 단골! tell the difference 와도 통함"},
+      {a:"the focus ~ is different",b:"differ in ~",ko:"~에서 다르다"},
+      {a:"realize",b:"notice",ko:"깨닫다, 알아차리다 (≠ 반성하다)"},
+      {a:"master of ~",b:"expert in ~",ko:"~의 대가, 달인"},
+      {a:"Which is better, A or B?",b:"Do you prefer A or B?",ko:"둘 중 선호 묻기 → 답: 'A is better.' / 'I prefer A.'"},
+      {a:"Why do you think so?",b:"What makes you think so?",ko:"이유 묻기 → 'Because ~' 로 답"},
+      {a:"What do you think of ~?",b:"How do you feel about ~?",ko:"의견 묻기"}
+    ],
+    grammar:[
+      {core:1,name:"수동태 (Passive)",sub:"be동사 + 과거분사(p.p.)",pat:"주어 + be동사 + p.p. (+ by + 목적격)",
+       desc:"'~되다/~당하다'. 행위의 <b>대상</b>을 주어로 강조. 능동의 목적어→주어, 동사→be+p.p., 주어→by+목적격(생략 가능). by 다음은 <b>목적격</b>.",
+       ex:[["The story <u>is planned</u> by the director.","그 이야기는 감독에 의해 계획된다."],
+           ["The sofa <u>was scratched</u> by Mia.","그 소파는 Mia에 의해 긁혔다."],
+           ["Black <u>was not used</u> in his paintings.","그의 그림에 검정은 쓰이지 않았다. (본문)"]]},
+      {core:1,name:"접속사 if",sub:"만약 ~라면 (조건)",pat:"If + 주어 + 동사 ~, 주어 + will + 동사원형",
+       desc:"조건의 부사절. <b>if절이 앞에 오면 콤마(,)</b>, 뒤에 오면 콤마 X. 핵심: if절은 미래여도 <b>현재시제</b>로 미래를 대신한다 (주절은 will 그대로).",
+       ex:[["<u>If the weather is</u> nice, we <u>will</u> go fishing.","날씨가 좋으면 낚시 갈 것이다."],
+           ["You will be late <u>if you don't get up</u> now.","지금 안 일어나면 늦을 것이다."]]},
+      {core:0,name:"feel / get + 감정형용사",sub:"숨은 문법 · feel+형용사",pat:"feel / get / look + 형용사",
+       desc:"감각·상태 동사 뒤에는 <b>부사가 아니라 형용사</b>. felt happy(O) / felt happily(X). 시험에서 빈칸 형용사로 자주.",
+       ex:[["He <u>felt happy</u>, but they were talking about Monet.","기뻤다 (본문)"],
+           ["He <u>got upset</u> and shouted.","화가 났다 (본문)"]]},
+      {core:0,name:"during vs while",sub:"숨은 문법 · 전치사 vs 접속사",pat:"during + 명사  /  while + 주어 + 동사",
+       desc:"둘 다 '~동안'이지만 뒤 형태가 다름! <b>during은 전치사</b>(뒤에 명사), <b>while은 접속사</b>(뒤에 주어+동사). 서로 바꿔 끼우는 함정 출제.",
+       ex:[["I do yoga <u>during the week</u>.","주중에 (during + 명사) — 듣기"],
+           ["<u>While I was painting</u>, it rained.","내가 그림 그리는 동안 (while + 절)"]]},
+      {core:0,name:"과거진행 · 관계대명사 who",sub:"숨은 문법",pat:"was/were + V-ing  /  명사 + who + 동사",
+       desc:"과거진행 was/were + V-ing = '~하고 있었다'. 사람을 꾸미는 관계대명사 who.",
+       ex:[["They <u>were talking</u> about Monet.","모네 얘기를 하고 있었다"],
+           ["two painters <u>who had</u> similar names","비슷한 이름을 가진 두 화가"]]}
+    ]
+  },
+  u4:{
+    summary:{
+      story:`숙제를 하고 있는데(<span class="hl">you are doing</span>) 갑자기 엄마가 전화하라고 한 게 떠올라요. 폰을 드는 순간 새 영상 알림이 <span class="hl">뜨고(pops up)</span>, 짧은 영상을 <span class="hl">계속 보다가(keep watching)</span>, 갖고 싶던 신발 세일 알림까지… 결국 2시간 전 엄마한테 전화하는 걸 잊어버려요(forgot to call). 이게 바로 <span class="hl">"팝콘 브레인"</span>이에요.`,
+      beats:[
+        ["①","폰으로 <b>여러 가지를 동시에</b> 하면 생각이 팝콘처럼 톡톡 튀어요. 밤에 그러면 잠을 못 자요(trouble sleeping)."],
+        ["②","더 중요한 건 <b>집중을 못 한다</b>는 것(have trouble paying attention). 2004년엔 한 가지에 2.5분 집중 → 요즘은 단 <b>47초</b>."],
+        ["③","<b>해결 팁</b>: 폰을 치워라(다른 방에 둬라) / 움직여라(운동) / 작은 것을 즐겨라(햇빛·하늘) / 한 가지에 오래 집중해라(독서)."],
+        ["✓","폰은 유용하지만 너무 쓰면 뇌에 해로워요. <b>It is important to cut down on screen time.</b> (스크린 타임 줄이기)"]
+      ]
+    },
+    sentences:[
+      {en:`Your mom asked you to call her.`,
+       ko:`엄마가 너에게 전화하라고 했다.`,
+       tags:["ask + 목적어 + to부정사"], warn:`<b>ask/tell/want/advise + 목적어 + to-V</b>. asked you calling(X)`},
+      {en:`You were going to ask your mom to buy them for you.`,
+       ko:`너는 엄마에게 그것들을 사 달라고 부탁하려던 참이었다.`,
+       tags:["be going to","ask + 목 + to"]},
+      {en:`If this story feels like yours, you may have "popcorn brain."`,
+       ko:`이 이야기가 네 것처럼 느껴진다면, 너는 '팝콘 브레인'일지도 모른다.`,
+       tags:["if절","feel like + 명사"]},
+      {en:`It is easy to experience popcorn brain when you do many things at the same time.`,
+       ko:`동시에 여러 일을 하면 팝콘 브레인을 겪기 쉽다.`,
+       tags:["가주어 It ~ to부정사"], warn:`It은 해석 X. 진짜 주어는 <b>to experience ~</b>`},
+      {en:`You keep moving down the screen and clicking.`,
+       ko:`너는 화면을 계속 내리고 클릭한다.`,
+       tags:["keep + V-ing"], warn:`keep 뒤는 <b>-ing</b>. keep to move(X)`},
+      {en:`People with popcorn brain have trouble paying attention.`,
+       ko:`팝콘 브레인이 있는 사람들은 집중하는 데 어려움을 겪는다.`,
+       tags:["have trouble + V-ing"], warn:`have trouble 뒤는 <b>-ing</b>`},
+      {en:`It is important to cut down on screen time.`,
+       ko:`스크린 타임을 줄이는 것이 중요하다.`,
+       tags:["가주어 It ~ to부정사","cut down on"]}
+    ],
+    expr:[
+      {a:"pop up",b:"appear suddenly",ko:"불쑥 나타나다/뜨다"},
+      {a:"keep + V-ing",b:"continue to V",ko:"계속 ~하다"},
+      {a:"have trouble V-ing",b:"have difficulty V-ing",ko:"~하는 데 어려움을 겪다 (trouble sleeping/falling asleep)"},
+      {a:"pay attention",b:"concentrate / focus",ko:"집중하다"},
+      {a:"cut down on",b:"reduce",ko:"~을 줄이다"},
+      {a:"give it a try",b:"try it",ko:"한번 시도해 보다"},
+      {a:"Is it okay to ~?",b:"May I ~? / Can I ~?",ko:"허락 구하기 → 답: 'Sure / Go ahead' 또는 'I'm afraid not'"},
+      {a:"Don't forget to ~",b:"Make sure you ~ / Be sure to ~",ko:"당부하기 — 시험 단골 패러프레이즈!"},
+      {a:"Feel free to ~",b:"You're welcome to ~",ko:"편하게 ~해"},
+      {a:"You seem to ~",b:"You look ~ / It seems that you ~",ko:"~인 것 같다"}
+    ],
+    grammar:[
+      {core:1,name:"ask/want/tell/advise + 목적어 + to부정사",sub:"5형식 · 목적격보어 to-V",pat:"동사 + 목적어(사람) + to + 동사원형",
+       desc:"누군가에게 ~하라고 요청/원하다/말하다/충고하다. to-V를 목적격보어로 쓰는 동사: ask, want, tell, advise, allow, expect 등. <b>부정형은 to 앞에 not</b>.",
+       ex:[["Your mom asked you <u>to call</u> her.","엄마가 전화하라고 했다 (본문)"],
+           ["He asked the manager <u>to lock</u> the door.","문을 잠그라고 요청했다"],
+           ["Mr. Song expects his students <u>to help</u> each other.","서로 돕기를 기대한다 (helping ✗ → to help ✓)"]]},
+      {core:1,name:"It ~ to부정사 (가주어·진주어)",sub:"It + be + 형용사 + to-V",pat:"It + be동사 + 형용사 + to + 동사원형",
+       desc:"to부정사(구)가 주어로 길면 뒤로 보내고, 빈 주어 자리에 <b>가주어 It</b>을 씀. 이 It은 '그것'으로 해석 X. (← 거리·시간·날씨의 비인칭 It과 구별!)",
+       ex:[["<u>It is easy to</u> experience popcorn brain.","팝콘 브레인을 겪기 쉽다 (본문)"],
+           ["<u>It is important to</u> cut down on screen time.","줄이는 게 중요하다 (본문)"],
+           ["It is 3 km from home to the market.","← 이건 거리의 비인칭 It (가주어 아님!)"]]},
+      {core:0,name:"현재진행",sub:"숨은 문법 · be + V-ing",pat:"am/is/are + V-ing",
+       desc:"'지금 ~하는 중이다'. be동사를 빼먹거나 V-ing 형태를 바꾸는 함정.",
+       ex:[["You <u>are doing</u> your homework.","숙제를 하고 있다 (본문)"],
+           ["What <u>are you doing</u>? — I<u>'m looking</u> for a cap.","뭐 해? — 모자 찾는 중 (듣기)"]]},
+      {core:0,name:"forget to V · keep V-ing · seem to V",sub:"숨은 문법 · to부정사 vs -ing",pat:"동사마다 뒤 형태가 정해져 있음",
+       desc:"<b>forget to V</b>='(앞으로) ~할 것을 잊다'. <b>keep / have trouble + V-ing</b>. <b>seem to V</b>='~인 것 같다'. 뒤 형태(to vs -ing)를 바꾸는 게 단골 함정.",
+       ex:[["You <u>forgot to call</u> her.","전화할 것을 잊었다 (본문)"],
+           ["You <u>seem to go</u> to bed late.","늦게 자는 것 같다 (듣기)"]]},
+      {core:0,name:"명령문 (Tips)",sub:"숨은 문법",pat:"동사원형 ~ (주어 생략)",
+       desc:"조언·지시는 동사원형으로 시작. 본문 Tips가 전부 명령문.",
+       ex:[["<u>Put away</u> your phone. <u>Leave</u> it in another room.","폰을 치워라 / 다른 방에 둬라"],
+           ["<u>Feel</u> the sunshine and <u>look</u> at the sky.","햇빛을 느끼고 하늘을 봐라"]]}
+    ]
+  },
+  quiz:[
+    {u:"u3",t:`수동태: The flower pot ____ by the dog.`,
+     opts:["broke","was broken","were broken","breaks"],a:1,
+     ex:`주어(화분)는 행동을 <b>당하는</b> 대상 → 수동태 be+p.p. 단수라 was, break의 p.p.는 broken → <b>was broken</b>.`},
+    {u:"u3",t:`if절 시제: If the weather ____ nice, we will go fishing.`,
+     opts:["will be","is","was","be"],a:1,
+     ex:`조건의 if절은 미래라도 <b>현재시제</b>로 미래를 대신. will be(X) → <b>is</b>. (주절의 will은 그대로)`},
+    {u:"u3",t:`during vs while: I do yoga ____ the week.`,
+     opts:["while","during","when","for"],a:1,
+     ex:`뒤에 명사(the week)가 옴 → 전치사 <b>during</b>. while은 뒤에 '주어+동사'가 와야 함.`},
+    {u:"u3",t:`feel + ?: He ____ happy when he heard the praise.`,
+     opts:["felt","feels happily","felt happily","feeling"],a:0,
+     ex:`feel 뒤에는 <b>형용사</b> → felt happy. happily(부사)는 X.`},
+    {u:"u4",t:`목적격보어: He asked the manager ____ the door.`,
+     opts:["lock","locking","to lock","locked"],a:2,
+     ex:`ask + 목적어 + <b>to부정사</b> → to lock.`},
+    {u:"u4",t:`바꿔 쓰기: "Don't forget to wear a helmet!" =`,
+     opts:["Feel free to wear a helmet!","Make sure you wear a helmet!","It's not okay to wear a helmet!","You can't wear a helmet!"],a:1,
+     ex:`둘 다 당부하는 표현. Don't forget to ~ ≈ <b>Make sure you ~</b>.`},
+    {u:"u4",t:`가주어 It이 <u>아닌</u> 것은?`,
+     opts:["It is necessary to sleep enough.","It is difficult to speak French.","It is 3 km from home to the market.","It is important to cut down on screen time."],a:2,
+     ex:`①②④는 to부정사가 진주어인 가주어 It. ③은 <b>거리</b>를 나타내는 비인칭 It (가주어 아님).`},
+    {u:"u4",t:`어법 고치기: Mr. Song expects his students ____ each other.`,
+     opts:["help","helping","to help","helps"],a:2,
+     ex:`expect + 목적어 + <b>to부정사</b> → to help. (helping ✗)`},
+    {u:"u4",t:`현재진행: What ____ you doing, Minji?`,
+     opts:["do","are","is","be"],a:1,
+     ex:`현재진행 be + V-ing, 주어 you → <b>are</b> you doing.`},
+    {u:"u4",t:`if + 시제 고치기: You will feel sick if you ____ all the food.`,
+     opts:["will eat","eat","ate","eating"],a:1,
+     ex:`if절은 미래라도 현재시제 → <b>eat</b>. (if you will eat ✗)`}
+  ]
+};
+
+/* ============ STATE & RENDER ============ */
+const SECTIONS=[["summary","본문 요약"],["sentences","핵심 문장"],["expr","표현·대체표현"],["grammar","문법"],["quiz","셀프 테스트"]];
+let unit="u3", section="summary";
+const answered={};
+
+function setUnit(u){unit=u;document.body.dataset.u=u;
+  document.querySelectorAll('.utab').forEach(b=>b.classList.toggle('on',b.dataset.u===u));
+  if(section!=="quiz")render();else render();
+}
+function buildSubnav(){
+  const n=document.getElementById('subnav');n.innerHTML='';
+  SECTIONS.forEach(([id,label])=>{
+    const b=document.createElement('button');b.className='snav'+(id===section?' on':'');
+    b.textContent=label;b.onclick=()=>{section=id;buildSubnav();render();window.scrollTo({top:200,behavior:'smooth'});};
+    n.appendChild(b);
+  });
+}
+function esc(s){return s;}
+
+function render(){
+  buildSubnav();
+  const m=document.getElementById('main');
+  document.getElementById('scorebar').classList.remove('show');
+  const d=DATA[unit];
+  if(section==="summary"){
+    const s=d.summary;
+    m.innerHTML=`<div class="sec-h"><h2>본문 요약</h2><span class="k">스토리로 흐름 잡기</span></div>
+      <div class="card story"><p>${s.story}</p>
+      <ul class="beats">${s.beats.map(b=>`<li><span class="num">${b[0]}</span><span>${b[1]}</span></li>`).join('')}</ul></div>`;
+  }
+  else if(section==="sentences"){
+    m.innerHTML=`<div class="sec-h"><h2>핵심 문장</h2><span class="k accent">탭하면 해석·문법</span></div>
+      <div class="grid">${d.sentences.map((x,i)=>`
+        <div class="flip" onclick="this.classList.toggle('open')">
+          <span class="hint">탭 ▾</span>
+          <div class="en">${x.en}</div>
+          <div class="back">
+            <div class="ko">${x.ko}</div>
+            ${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+            ${x.warn?`<div class="warn">⚠ 변형 포인트: ${x.warn}</div>`:''}
+          </div>
+        </div>`).join('')}</div>`;
+  }
+  else if(section==="expr"){
+    m.innerHTML=`<div class="sec-h"><h2>표현 · 대체표현</h2><span class="k">단어 갈아끼우기 대비</span></div>
+      ${d.expr.map(e=>`<div class="expr">
+        <div class="pair"><span class="pill">${e.a}</span><span class="eq">≈</span><span class="pill">${e.b}</span></div>
+        <div class="m">${e.ko}</div></div>`).join('')}`;
+  }
+  else if(section==="grammar"){
+    m.innerHTML=`<div class="sec-h"><h2>문법</h2><span class="k accent">핵심 + 숨은 문법</span></div>
+      ${d.grammar.map(g=>`<div class="gram">
+        <div class="top" onclick="this.parentElement.classList.toggle('open')">
+          <span class="badge ${g.core?'core':'mini'}">${g.core?'핵심':'숨은문법'}</span>
+          <span class="gname">${g.name}<small>${g.sub}</small></span>
+          <span class="chev">▾</span>
+        </div>
+        <div class="body">
+          <div class="pat">${g.pat}</div>
+          <div class="desc">${g.desc}</div>
+          ${g.ex.map(e=>`<div class="ex"><div class="e">${e[0]}</div><div class="t">${e[1]}</div></div>`).join('')}
+        </div></div>`).join('')}`;
+  }
+  else if(section==="quiz"){
+    const qs=DATA.quiz.filter(q=>q.u===unit);
+    m.innerHTML=`<div class="sec-h"><h2>셀프 테스트</h2><span class="k accent">시험 스타일 문제</span></div>
+      <div class="quiz-intro"><p class="sub" style="margin-bottom:8px">떠올려보고 골라요. 틀려도 바로 설명 나와요 👇</p></div>
+      ${qs.map((q,i)=>{const gid=unit+'_'+i;return `
+        <div class="q" id="q_${gid}">
+          <div class="qn">Q${i+1}</div>
+          <div class="qt">${q.t}</div>
+          ${q.opts.map((o,j)=>`<button class="opt" onclick="answer('${gid}',${j},${q.a})">${o}</button>`).join('')}
+          <div class="ex-box" id="ex_${gid}"><b>해설</b> · ${q.ex}</div>
+        </div>`;}).join('')}`;
+  }
+  updateProgress();
+}
+
+function answer(gid,chosen,correct){
+  const box=document.getElementById('q_'+gid);
+  if(box.dataset.done)return;
+  box.dataset.done="1";
+  const opts=box.querySelectorAll('.opt');
+  opts.forEach((o,j)=>{o.disabled=true;
+    if(j===correct)o.classList.add('correct');
+    if(j===chosen&&chosen!==correct)o.classList.add('wrong');
+  });
+  document.getElementById('ex_'+gid).classList.add('show');
+  answered[gid]=(chosen===correct);
+  updateProgress();
+  showScore();
+}
+function showScore(){
+  const total=DATA.quiz.length;
+  const done=Object.keys(answered).length;
+  const right=Object.values(answered).filter(Boolean).length;
+  const sb=document.getElementById('scorebar');
+  if(done>0){sb.classList.add('show');
+    let msg= done<total ? `${done}/${total} 풀었어요 · 정답 ${right}개 — 계속 가자!`
+      : (right===total?`🎉 ${total}문제 다 맞혔어요! 시험 준비 끝.`:`완료! ${total}문제 중 ${right}개 정답 — 틀린 건 해설 한 번 더!`);
+    sb.textContent=msg;}
+}
+function updateProgress(){
+  const total=DATA.quiz.length, done=Object.keys(answered).length;
+  const pct=Math.round(done/total*100);
+  const ring=document.getElementById('ring');
+  ring.style.setProperty('--p',pct);
+  document.getElementById('ringtxt').textContent=pct+'%';
+  document.getElementById('progtxt').textContent= done===0?'셀프 테스트를 풀면 채워져요':`셀프 테스트 ${done}/${total} 완료`;
+}
+
+/* init */
+buildSubnav();render();
+</script>
+</body>
+</html>
